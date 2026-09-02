@@ -266,7 +266,9 @@ func setup(in_node_25d: Node25D) -> void:
 	node_25d = in_node_25d
 	var basis := node_25d.get_basis()
 	for i: int in range(3):
-		_lines[i].points[1] = basis[i] * 3
+		var points: PackedVector2Array = _lines[i].points
+		points[1] = basis[i] * 3
+		_lines[i].points = points
 	global_position = node_25d.global_position
 	_spatial_node = node_25d.get_child(0)
 	_mesh_wireframe_display = MeshWireframeDisplay.new(self)
